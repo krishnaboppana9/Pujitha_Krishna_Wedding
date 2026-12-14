@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pujitha &amp; Krishna Prasad — Wedding Invitation</title>
+  <!-- Editorial Serif & Telugu Fonts paired with Apple SF Pro / Inter system stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Serif+Telugu:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==================== SOFT ROSE & BOTANICAL WATERCOLOR DESIGN SYSTEM ==================== */
+    :root {
+      --bg-blush-silk: #FBF6F3;
+      --bg-card: rgba(255, 255, 255, 0.84);
+      --petal-blush: #F6E5E6;
+      --petal-soft: #F9EFF0;
+      --dusty-rose: #C97B84;
+      --rose-deep: #B3626C;
+      --sage-green: #7E937E;
+      --sage-tint: #EEF3EE;
+      --champagne-gold: #B8925A;
+      --champagne-deep: #96723B;
+      --ink-primary: #221E1F;
+      --ink-secondary: #6A6163;
+      --ink-tertiary: #8C8284;
+      --hairline: rgba(34, 30, 31, 0.08);
+      --hairline-rose: rgba(201, 123, 132, 0.24);
+      --shadow-soft: 0 12px 36px rgba(34, 30, 31, 0.04), 0 2px 8px rgba(201, 123, 132, 0.04);
+      --shadow-hover: 0 18px 44px rgba(34, 30, 31, 0.065), 0 4px 12px rgba(201, 123, 132, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-telugu: 'Noto Serif Telugu', 'Gautami', 'Kohinoor Telugu', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-blush-silk);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-blush-silk);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Ambient Watercolor Rose & Botanical Wallpaper Layer */
+    .floral-wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(246, 229, 230, 0.85) 0%, transparent 42%),
+        radial-gradient(circle at 92% 18%, rgba(238, 243, 238, 0.8) 0%, transparent 40%),
+        radial-gradient(circle at 12% 62%, rgba(246, 229, 230, 0.65) 0%, transparent 46%),
+        radial-gradient(circle at 88% 78%, rgba(246, 229, 230, 0.72) 0%, transparent 44%),
+        linear-gradient(180deg, #FBF6F3 0%, #F9F0EE 50%, #FBF6F3 100%);
+    }
+
+    .floral-wallpaper-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.42;
+    }
+
+    /* Pure CSS scroll lock until #gateToggle is checked */
+    body.gate-locked:not(:has(#gateToggle:checked)) {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    body:has(#gateToggle:checked) {
+      overflow-y: auto !important;
+      height: auto !important;
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .font-editorial { font-family: var(--font-editorial); }
+    .font-telugu { font-family: var(--font-telugu); }
+
+    /* ==================== FALLING ROSE PETALS LAYER ==================== */
+    #rosePetalsLayer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .rose-petal {
+      position: fixed;
+      top: -48px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation-name: petalDriftFall;
+      animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes petalDriftFall {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg) rotateX(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: var(--petal-opacity, 0.88);
+      }
+      50% {
+        transform: translate3d(var(--sway-mid, 36px), 52vh, 0) rotate(190deg) rotateX(65deg);
+        opacity: var(--petal-opacity, 0.88);
+      }
+      88% {
+        opacity: var(--petal-opacity, 0.8);
+      }
+      100% {
+        transform: translate3d(var(--sway-end, -28px), 108vh, 0) rotate(380deg) rotateX(130deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==================== 1. PURE-CSS + JS FROSTED FLORAL OPENING CURTAIN ==================== */
+    .gate-checkbox {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+      width: 0;
+      height: 0;
+    }
+
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      visibility: visible;
+      opacity: 1;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.5s, visibility 0s linear 1.15s;
+    }
+
+    .gate-full-label {
+      position: relative;
+      z-index: 10000;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .gate-full-label * {
+      pointer-events: none;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(180deg, rgba(251, 246, 243, 0.96) 0%, rgba(246, 229, 230, 0.96) 100%);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 1px solid var(--hairline-rose);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 1px solid var(--hairline-rose);
+    }
+
+    #gateToggle:checked ~ #gateOverlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #gateToggle:checked ~ #gateOverlay .curtain-left {
+      transform: translateX(-104%);
+    }
+
+    #gateToggle:checked ~ #gateOverlay .curtain-right {
+      transform: translateX(104%);
+    }
+
+    #gateToggle:checked ~ #gateOverlay .curtain-card {
+      transform: scale(0.96) translateY(-8px);
+      opacity: 0;
+    }
+
+    .curtain-card {
+      position: relative;
+      z-index: 10001;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--hairline-rose);
+      border-radius: 30px;
+      padding: 36px 26px 32px;
+      text-align: center;
+      box-shadow: 0 28px 68px rgba(34, 30, 31, 0.08), 0 4px 16px rgba(201, 123, 132, 0.08);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      overflow: hidden;
+    }
+
+    .curtain-rose-top {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 145px;
+      height: 145px;
+      opacity: 0.85;
+    }
+
+    .curtain-rose-bottom {
+      position: absolute;
+      bottom: -14px;
+      left: -14px;
+      width: 135px;
+      height: 135px;
+      opacity: 0.8;
+      transform: rotate(180deg);
+    }
+
+    /* Compact 48px Gold Lord Ganesha Emblem on Curtain */
+    .mini-ganesha-48 {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF 0%, #F9EFF0 100%);
+      border: 1px solid rgba(184, 146, 90, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(184, 146, 90, 0.14);
+    }
+
+    .apple-open-pill {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: -0.01em;
+      padding: 12px 28px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(34, 30, 31, 0.15);
+      animation: softBreath 2.8s infinite ease-in-out;
+    }
+
+    @keyframes softBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
+    /* ==================== APPLE FROSTED NAVIGATION ==================== */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(251, 246, 243, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 24px;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 1.02rem;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-cta {
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: #383234;
+    }
+
+    /* ==================== HERO SECTION (AIRY, FLORAL + 58PX GANESHA) ==================== */
+    .hero-section {
+      position: relative;
+      z-index: 2;
+      padding: 64px 20px 84px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-container {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Lush Rose & Eucalyptus Garlands Framing the Hero */
+    .rose-garland-corner {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .rose-garland-left {
+      top: -14px;
+      left: -18px;
+      width: clamp(190px, 28vw, 330px);
+    }
+
+    .rose-garland-right {
+      top: -14px;
+      right: -18px;
+      width: clamp(190px, 28vw, 330px);
+      transform: scaleX(-1);
+    }
+
+    /* Refined 58px Circular Gold Lord Ganesha Cameo */
+    .ganesha-cameo-58 {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFFFFF 0%, #F9EFF0 100%);
+      border: 1px solid rgba(184, 146, 90, 0.42);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(184, 146, 90, 0.14);
+    }
+
+    .telugu-mantra {
+      color: var(--champagne-deep);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage-green);
+      margin-bottom: 10px;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2.55rem, 6.8vw, 4.35rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.06;
+      color: var(--ink-primary);
+    }
+
+    .hero-amp-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 8px 0;
+    }
+
+    .hairline-rose {
+      width: 52px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 123, 132, 0.5), transparent);
+    }
+
+    .hero-amp {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.95rem;
+      color: var(--dusty-rose);
+      line-height: 1;
+    }
+
+    .hero-subtitle {
+      font-size: 1.04rem;
+      color: var(--ink-secondary);
+      margin: 18px auto 26px;
+      max-width: 460px;
+    }
+
+    /* Frosted Sumuhurtham Pill */
+    .muhurtham-glass-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline-rose);
+      border-radius: 999px;
+      padding: 10px 22px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 10px;
+    }
+
+    .pill-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champagne-deep);
+    }
+
+    .pill-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .pill-time {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--dusty-rose);
+    }
+
+    .reception-note {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 34px;
+    }
+
+    /* Minimalist Apple Countdown Tiles */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 420px;
+      margin: 0 auto 32px;
+    }
+
+    .cd-tile {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 14px 8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cd-num {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .cd-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+      margin-top: 4px;
+    }
+
+    /* ==================== APPLE PILL BUTTONS ==================== */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn-primary-apple {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(34, 30, 31, 0.12);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .btn-primary-apple:hover {
+      background-color: #383234;
+      transform: translateY(-1.5px);
+    }
+
+    .btn-secondary-apple {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.88);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 30, 31, 0.14);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary-apple:hover {
+      background-color: #FFFFFF;
+      border-color: rgba(34, 30, 31, 0.28);
+      transform: translateY(-1.5px);
+    }
+
+    /* Delicate Rose Divider */
+    .rose-divider {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 4px 0;
+    }
+
+    .rose-divider-line {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 123, 132, 0.38), transparent);
+    }
+
+    /* ==================== STREAMLINED SECTIONS ==================== */
+    .section-air {
+      position: relative;
+      z-index: 2;
+      padding: 72px 20px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage-green);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.4vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin-top: 6px;
+    }
+
+    /* ==================== COUPLE & FAMILIES CARDS ==================== */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .bento-card {
+      position: relative;
+      background-color: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-corner-rose {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 88px;
+      height: 88px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .soft-badge {
+      display: inline-block;
+      background-color: var(--petal-soft);
+      color: var(--rose-deep);
+      border: 1px solid rgba(201, 123, 132, 0.22);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .soft-badge-sage {
+      background-color: var(--sage-tint);
+      color: #556955;
+      border-color: rgba(126, 147, 126, 0.25);
+    }
+
+    .person-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .card-sep {
+      width: 40px;
+      height: 1px;
+      background-color: rgba(201, 123, 132, 0.35);
+      margin: 16px auto;
+    }
+
+    .parents-caption {
+      font-size: 0.84rem;
+      color: var(--ink-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .parents-block {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.45;
+    }
+
+    /* ==================== EVENTS & VENUE CARDS ==================== */
+    .event-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .event-spec-box {
+      background-color: rgba(251, 246, 243, 0.8);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-direction: column;
+      padding: 7px 0;
+    }
+
+    .spec-row + .spec-row {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .spec-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-tertiary);
+    }
+
+    .spec-val {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-top: 2px;
+    }
+
+    .event-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .venue-bento {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ==================== SIMPLE RSVP FORM ==================== */
+    .rsvp-bento {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      border-radius: 28px;
+      padding: 38px 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .rsvp-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .form-field input[type="text"],
+    .form-field input[type="tel"],
+    .form-field input[type="email"],
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(34, 30, 31, 0.13);
+      background-color: rgba(251, 246, 243, 0.85);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: var(--dusty-rose);
+      box-shadow: 0 0 0 4px rgba(201, 123, 132, 0.14);
+    }
+
+    .segmented-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .segment-option {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 30, 31, 0.12);
+      background-color: rgba(251, 246, 243, 0.85);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .segment-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segment-option.selected {
+      background-color: var(--petal-soft);
+      border-color: var(--dusty-rose);
+      box-shadow: 0 4px 14px rgba(201, 123, 132, 0.14);
+    }
+
+    .segment-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .segment-sub {
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .events-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .event-check-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1px solid rgba(34, 30, 31, 0.12);
+      background-color: rgba(251, 246, 243, 0.85);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .event-check-tile:hover {
+      background-color: #FFFFFF;
+      border-color: rgba(201, 123, 132, 0.45);
+    }
+
+    .event-check-tile input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .rsvp-confirmation-box {
+      display: none;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .rsvp-confirmation-box.active {
+      display: block;
+    }
+
+    .rsvp-summary-card {
+      background-color: rgba(251, 246, 243, 0.85);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin: 20px auto;
+      max-width: 520px;
+      text-align: left;
+    }
+
+    .rsvp-summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.9rem;
+    }
+
+    .rsvp-summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .rsvp-summary-key {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-tertiary);
+    }
+
+    /* ==================== GIFT SECTION (NO DESCRIPTION) ==================== */
+    .gift-grid-single {
+      display: grid;
+      grid-template-columns: minmax(250px, 330px);
+      justify-content: center;
+    }
+
+    .gift-bento-card {
+      background-color: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gift-bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .gift-icon-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background-color: var(--petal-soft);
+      border: 1px solid rgba(201, 123, 132, 0.24);
+      color: var(--rose-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gift-card-heading {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* ==================== MINIMAL FOOTER ==================== */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--hairline);
+      background-color: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 48px 20px 40px;
+      text-align: center;
+    }
+
+    .footer-couple {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .footer-controls {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-pill-btn {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(34, 30, 31, 0.14);
+      color: var(--ink-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-pill-btn:hover {
+      color: var(--ink-primary);
+      border-color: rgba(34, 30, 31, 0.3);
+    }
+
+    #toastMsg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 10002;
+      background-color: rgba(34, 30, 31, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #FFFFFF;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #toastMsg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-section { padding: 48px 16px 64px; }
+      .section-air { padding: 56px 16px; }
+      .bento-card { padding: 28px 20px; }
+      .rsvp-bento { padding: 28px 18px; }
+      .segmented-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="gate-locked" id="mainBody">
+
+  <!-- ==================== AMBIENT WATERCOLOR ROSE & BOTANICAL BACKGROUND ==================== -->
+  <div class="floral-wallpaper" aria-hidden="true">
+    <svg class="floral-wallpaper-svg" viewBox="0 0 1200 1200" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Soft Floating Watercolor Roses & Sage Leaves Across Background -->
+      <g opacity="0.65">
+        <circle cx="140" cy="480" r="64" fill="#F4DADF"/>
+        <circle cx="140" cy="480" r="42" fill="#ECC3CB"/>
+        <circle cx="140" cy="480" r="20" fill="#DF9FA9"/>
+        <ellipse cx="78" cy="515" rx="34" ry="14" transform="rotate(-28 78 515)" fill="#DCE4DC"/>
+        <ellipse cx="196" cy="435" rx="30" ry="12" transform="rotate(25 196 435)" fill="#DCE4DC"/>
+      </g>
+      <g opacity="0.6">
+        <circle cx="1070" cy="640" r="72" fill="#F4DADF"/>
+        <circle cx="1070" cy="640" r="46" fill="#ECC3CB"/>
+        <circle cx="1070" cy="640" r="22" fill="#DF9FA9"/>
+        <ellipse cx="1005" cy="600" rx="36" ry="14" transform="rotate(-35 1005 600)" fill="#DCE4DC"/>
+        <ellipse cx="1125" cy="695" rx="32" ry="13" transform="rotate(20 1125 695)" fill="#DCE4DC"/>
+      </g>
+      <g opacity="0.55">
+        <circle cx="180" cy="1020" r="58" fill="#F4DADF"/>
+        <circle cx="180" cy="1020" r="36" fill="#ECC3CB"/>
+        <ellipse cx="235" cy="990" rx="28" ry="11" transform="rotate(-22 235 990)" fill="#DCE4DC"/>
+      </g>
+      <g opacity="0.55">
+        <circle cx="1020" cy="240" r="54" fill="#F4DADF"/>
+        <circle cx="1020" cy="240" r="32" fill="#ECC3CB"/>
+        <ellipse cx="965" cy="268" rx="28" ry="11" transform="rotate(30 965 268)" fill="#DCE4DC"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ==================== FALLING ROSE PETALS ANIMATION CONTAINER ==================== -->
+  <div id="rosePetalsLayer" aria-hidden="true"></div>
+
+  <!-- ==================== 1. PURE-CSS + JS FROSTED FLORAL OPENING CURTAIN ==================== -->
+  <input type="checkbox" id="gateToggle" class="gate-checkbox" aria-hidden="true" onchange="syncGateState()" />
+
+  <div id="gateOverlay" class="gate-overlay">
+    <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+    <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+
+    <!-- Native Label Triggering #gateToggle + Rose Petals Shower on Tap/Click -->
+    <label for="gateToggle" class="gate-full-label" onclick="handleOpenInvitation()">
+      <div class="curtain-card">
+        <!-- Lush Watercolor Rose Corner Flourishes -->
+        <svg class="curtain-rose-top" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <path d="M175 18 C130 32, 96 66, 82 118" stroke="#7E937E" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="132" cy="40" rx="16" ry="7" transform="rotate(-32 132 40)" fill="#DCE4DC"/>
+          <ellipse cx="102" cy="72" rx="15" ry="6" transform="rotate(-48 102 72)" fill="#D2DDD2"/>
+          <!-- Layered Rose Blossom -->
+          <circle cx="144" cy="62" r="20" fill="#F4D7DC"/>
+          <circle cx="144" cy="62" r="13" fill="#E8B8C0"/>
+          <circle cx="144" cy="62" r="7" fill="#D58D98"/>
+          <circle cx="144" cy="62" r="2.5" fill="#B8925A"/>
+          <!-- Rosebud -->
+          <circle cx="114" cy="36" r="12" fill="#F6E5E6"/>
+          <circle cx="114" cy="36" r="6" fill="#E2A9B2"/>
+        </svg>
+
+        <svg class="curtain-rose-bottom" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <path d="M175 18 C130 32, 96 66, 82 118" stroke="#7E937E" stroke-width="1.4" stroke-linecap="round"/>
+          <ellipse cx="132" cy="40" rx="16" ry="7" transform="rotate(-32 132 40)" fill="#DCE4DC"/>
+          <circle cx="144" cy="62" r="18" fill="#F4D7DC"/>
+          <circle cx="144" cy="62" r="11" fill="#E8B8C0"/>
+          <circle cx="144" cy="62" r="5" fill="#D58D98"/>
+        </svg>
+
+        <!-- Compact 48px Gold Lord Ganesha Emblem -->
+        <div class="mini-ganesha-48">
+          <svg width="28" height="30" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M46 26 C50 16, 70 16, 74 26 Z" fill="#C89E5D"/>
+            <path d="M40 34 C46 25, 74 25, 80 34 Z" fill="#B8925A"/>
+            <path d="M36 41 C48 35, 72 35, 84 41" stroke="#C89E5D" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="60" cy="49" r="2" fill="#C97B84"/>
+            <path d="M43 54 Q50 50, 55 54" stroke="#96723B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M65 54 Q70 50, 77 54" stroke="#96723B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M37 45 C22 40, 14 54, 19 68 C23 79, 34 80, 39 72" fill="#E3C796"/>
+            <path d="M83 45 C98 40, 106 54, 101 68 C97 79, 86 80, 81 72" fill="#E3C796"/>
+            <path d="M60 56 C60 73, 52 90, 52 103 C52 115, 63 121, 72 115 C78 110, 76 101, 69 100" stroke="#B8925A" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M45 119 Q60 114, 75 119 Q67 124, 60 124 Q53 124, 45 119 Z" fill="#C97B84" fill-opacity="0.75"/>
+          </svg>
+        </div>
+
+        <p style="font-size:0.72rem; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--sage-green); margin-bottom:6px;">
+          Wedding Invitation
+        </p>
+        <h2 class="font-serif" style="font-size:1.72rem; font-weight:600; color:var(--ink-primary); line-height:1.18; letter-spacing:-0.015em;">
+          Pujitha &amp; Krishna Prasad
+        </h2>
+        <p style="font-size:0.88rem; color:var(--ink-secondary); margin-top:6px;">
+          February 14 – 15, 2027 • The Bliss Aubrey - East Hall
+        </p>
+
+        <span class="apple-open-pill">
+          <span>Tap to Open</span>
+        </span>
+      </div>
+    </label>
+  </div>
+
+  <!-- ==================== APPLE FROSTED NAVIGATION ==================== -->
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">Pujitha &amp; Krishna Prasad</a>
+      <div class="nav-links">
+        <a href="#couple">Couple</a>
+        <a href="#events">Schedule</a>
+        <a href="#venue">Venue</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#gifts">Gifts</a>
+      </div>
+      <a href="#rsvp" class="nav-cta">RSVP</a>
+    </div>
+  </nav>
+
+  <!-- ==================== 2. AIRY FLORAL HERO SECTION ==================== -->
+  <header id="top" class="hero-section">
+    <!-- Lush Left Rose & Eucalyptus Garland -->
+    <svg class="rose-garland-corner rose-garland-left" viewBox="0 0 340 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-15 44 C64 58, 136 108, 182 192" stroke="#7E937E" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M24 14 C94 24, 170 50, 236 102" stroke="#96AA96" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Sage Leaves -->
+      <ellipse cx="52" cy="64" rx="24" ry="9.5" transform="rotate(-24 52 64)" fill="#DCE4DC"/>
+      <ellipse cx="104" cy="96" rx="22" ry="9" transform="rotate(-38 104 96)" fill="#CFD9CF"/>
+      <ellipse cx="148" cy="142" rx="19" ry="8" transform="rotate(-52 148 142)" fill="#DCE4DC"/>
+      <ellipse cx="130" cy="40" rx="21" ry="8.5" transform="rotate(14 130 40)" fill="#E3EAE3"/>
+      <ellipse cx="188" cy="68" rx="18" ry="7.5" transform="rotate(24 188 68)" fill="#DCE4DC"/>
+      <!-- Full Watercolor Roses -->
+      <circle cx="68" cy="36" r="28" fill="#F4D7DC"/>
+      <circle cx="68" cy="36" r="19" fill="#E8B8C0"/>
+      <circle cx="68" cy="36" r="11" fill="#D58D98"/>
+      <circle cx="68" cy="36" r="4" fill="#B8925A"/>
+
+      <circle cx="118" cy="64" r="21" fill="#F6E5E6"/>
+      <circle cx="118" cy="64" r="13" fill="#E5AFB8"/>
+      <circle cx="118" cy="64" r="6" fill="#C97B84"/>
+
+      <circle cx="38" cy="108" r="19" fill="#F4D7DC"/>
+      <circle cx="38" cy="108" r="11" fill="#E3A7B1"/>
+      <circle cx="38" cy="108" r="4" fill="#B8925A"/>
+
+      <!-- Rosebuds -->
+      <circle cx="164" cy="112" r="10" fill="#F6E5E6"/>
+      <circle cx="164" cy="112" r="5" fill="#D58D98"/>
+      <circle cx="212" cy="86" r="8" fill="#F6E5E6"/>
+      <circle cx="212" cy="86" r="4" fill="#D58D98"/>
+    </svg>
+
+    <!-- Lush Mirrored Right Rose & Eucalyptus Garland -->
+    <svg class="rose-garland-corner rose-garland-right" viewBox="0 0 340 310" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M-15 44 C64 58, 136 108, 182 192" stroke="#7E937E" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M24 14 C94 24, 170 50, 236 102" stroke="#96AA96" stroke-width="1.3" stroke-linecap="round"/>
+      <ellipse cx="52" cy="64" rx="24" ry="9.5" transform="rotate(-24 52 64)" fill="#DCE4DC"/>
+      <ellipse cx="104" cy="96" rx="22" ry="9" transform="rotate(-38 104 96)" fill="#CFD9CF"/>
+      <ellipse cx="148" cy="142" rx="19" ry="8" transform="rotate(-52 148 142)" fill="#DCE4DC"/>
+      <ellipse cx="130" cy="40" rx="21" ry="8.5" transform="rotate(14 130 40)" fill="#E3EAE3"/>
+      <ellipse cx="188" cy="68" rx="18" ry="7.5" transform="rotate(24 188 68)" fill="#DCE4DC"/>
+      <circle cx="68" cy="36" r="28" fill="#F4D7DC"/>
+      <circle cx="68" cy="36" r="19" fill="#E8B8C0"/>
+      <circle cx="68" cy="36" r="11" fill="#D58D98"/>
+      <circle cx="68" cy="36" r="4" fill="#B8925A"/>
+      <circle cx="118" cy="64" r="21" fill="#F6E5E6"/>
+      <circle cx="118" cy="64" r="13" fill="#E5AFB8"/>
+      <circle cx="118" cy="64" r="6" fill="#C97B84"/>
+      <circle cx="38" cy="108" r="19" fill="#F4D7DC"/>
+      <circle cx="38" cy="108" r="11" fill="#E3A7B1"/>
+      <circle cx="38" cy="108" r="4" fill="#B8925A"/>
+      <circle cx="164" cy="112" r="10" fill="#F6E5E6"/>
+      <circle cx="164" cy="112" r="5" fill="#D58D98"/>
+      <circle cx="212" cy="86" r="8" fill="#F6E5E6"/>
+      <circle cx="212" cy="86" r="4" fill="#D58D98"/>
+    </svg>
+
+    <div class="hero-container">
+      <!-- Compact 58px Circular Gold Lord Ganesha Cameo -->
+      <div class="ganesha-cameo-58">
+        <svg width="38" height="40" viewBox="0 0 120 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lord Ganesha">
+          <defs>
+            <linearGradient id="cameoGold" x1="20" y1="15" x2="100" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C89E5D"/>
+              <stop offset="55%" stop-color="#B8925A"/>
+              <stop offset="100%" stop-color="#8F6B32"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 64 A38 38 0 0 1 98 64" stroke="#D8BE92" stroke-width="1.4" stroke-dasharray="2 3"/>
+          <path d="M60 12 C62 15, 62 18, 60 20 C58 18, 58 15, 60 12 Z" fill="url(#cameoGold)"/>
+          <path d="M47 26 C51 17, 69 17, 73 26 Z" fill="url(#cameoGold)"/>
+          <path d="M40 34 C46 25, 74 25, 80 34 C72 31, 48 31, 40 34 Z" fill="#C9A368"/>
+          <path d="M36 41 C48 35, 72 35, 84 41" stroke="url(#cameoGold)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M57 44 V51 C57 53, 63 53, 63 51 V44" stroke="#96723B" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="60" cy="49" r="1.8" fill="#C97B84"/>
+          <path d="M43 54 Q50 50, 55 54" stroke="#8F6B32" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M65 54 Q70 50, 77 54" stroke="#8F6B32" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M37 45 C22 40, 14 54, 19 68 C23 79, 34 80, 39 72" fill="#E3C796"/>
+          <path d="M83 45 C98 40, 106 54, 101 68 C97 79, 86 80, 81 72" fill="#E3C796"/>
+          <path d="M60 56 C60 73, 52 90, 52 103 C52 115, 63 121, 72 115 C78 110, 76 101, 69 100" stroke="url(#cameoGold)" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M44 119 Q60 114, 76 119 Q68 124, 60 124 Q52 124, 44 119 Z" fill="#C97B84" fill-opacity="0.72"/>
+        </svg>
+      </div>
+
+      <p class="font-telugu telugu-mantra">॥ శ్రీ గణేశాయ నమః ॥</p>
+      <p class="hero-eyebrow">Together With Their Families</p>
+
+      <!-- Couple Names (No Chi.La.Sou. and No Chi.) -->
+      <h1 class="hero-name">Pujitha</h1>
+      <div class="hero-amp-row">
+        <span class="hairline-rose"></span>
+        <span class="hero-amp">&amp;</span>
+        <span class="hairline-rose"></span>
+      </div>
+      <h1 class="hero-name">Krishna Prasad</h1>
+
+      <p class="hero-subtitle">
+        Request the honor of your presence and blessings as they unite in marriage.
+      </p>
+
+      <!-- Frosted Sumuhurtham Pill -->
+      <div class="muhurtham-glass-pill">
+        <span class="pill-kicker">Sumuhurtham</span>
+        <span style="color:var(--champagne-gold);">•</span>
+        <span class="pill-value">Monday, February 15, 2027</span>
+        <span style="color:var(--champagne-gold);">•</span>
+        <span class="pill-time">3:59 AM</span>
+      </div>
+
+      <p class="reception-note">
+        Reception &amp; Dinner: <strong style="color:var(--ink-primary); font-weight:600;">Sunday, February 14, 2027 • 7:00 PM Onwards</strong>
+      </p>
+
+      <!-- Minimalist Countdown Bento Grid -->
+      <div class="countdown-grid">
+        <div class="cd-tile">
+          <div class="cd-num" id="cd-days">--</div>
+          <div class="cd-label">Days</div>
+        </div>
+        <div class="cd-tile">
+          <div class="cd-num" id="cd-hours">--</div>
+          <div class="cd-label">Hours</div>
+        </div>
+        <div class="cd-tile">
+          <div class="cd-num" id="cd-mins">--</div>
+          <div class="cd-label">Mins</div>
+        </div>
+        <div class="cd-tile">
+          <div class="cd-num" id="cd-secs">--</div>
+          <div class="cd-label">Secs</div>
+        </div>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="btn-row">
+        <a href="#rsvp" class="btn-primary-apple">
+          <span>RSVP</span>
+        </a>
+        <button type="button" class="btn-secondary-apple" onclick="downloadCombinedICS()">
+          <span>Save to Calendar (.ICS)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Delicate Rose Divider -->
+  <div class="rose-divider" aria-hidden="true">
+    <span class="rose-divider-line"></span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9" fill="#F4D7DC"/>
+      <circle cx="12" cy="12" r="5" fill="#E3A7B1"/>
+      <circle cx="12" cy="12" r="2" fill="#B8925A"/>
+    </svg>
+    <span class="rose-divider-line"></span>
+  </div>
+
+  <!-- ==================== 3. COUPLE & FAMILIES SECTION ==================== -->
+  <section id="couple" class="section-air">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">The Couple</p>
+        <h2 class="section-title">Bride &amp; Groom</h2>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Bride Card -->
+        <article class="bento-card">
+          <svg class="card-corner-rose" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="76" cy="24" r="18" fill="#F4D7DC"/>
+            <circle cx="76" cy="24" r="11" fill="#E5AFB8"/>
+            <ellipse cx="52" cy="34" rx="12" ry="5" transform="rotate(-24 52 34)" fill="#DCE4DC"/>
+          </svg>
+          <div>
+            <span class="soft-badge">The Bride</span>
+            <h3 class="person-title">Pujitha Challagulla</h3>
+
+            <div class="card-sep"></div>
+
+            <p class="parents-caption">Daughter of</p>
+            <p class="parents-block">
+              Bulli Subbanna Challagulla
+              <span style="display:block; color:var(--ink-tertiary); font-weight:400; font-size:0.88rem;">&amp;</span>
+              Jyothi Challagulla
+            </p>
+          </div>
+        </article>
+
+        <!-- Groom Card -->
+        <article class="bento-card">
+          <svg class="card-corner-rose" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="76" cy="24" r="18" fill="#F4D7DC"/>
+            <circle cx="76" cy="24" r="11" fill="#E5AFB8"/>
+            <ellipse cx="52" cy="34" rx="12" ry="5" transform="rotate(-24 52 34)" fill="#DCE4DC"/>
+          </svg>
+          <div>
+            <span class="soft-badge soft-badge-sage">The Groom</span>
+            <h3 class="person-title">Krishna Prasad Boppana</h3>
+
+            <div class="card-sep"></div>
+
+            <p class="parents-caption">Son of</p>
+            <p class="parents-block">
+              Naga Venkata Rama Koteswara Rao Boppana
+              <span style="display:block; color:var(--ink-tertiary); font-weight:400; font-size:0.88rem;">&amp;</span>
+              Suneela Boppana
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. EVENTS & CALENDAR SECTION ==================== -->
+  <section id="events" class="section-air" style="padding-top:24px;">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Celebrations</p>
+        <h2 class="section-title">Wedding Schedule</h2>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Event 1: Reception & Dinner -->
+        <article class="bento-card">
+          <div>
+            <span class="soft-badge">Evening Celebration</span>
+            <h3 class="event-title">Reception &amp; Dinner</h3>
+
+            <div class="event-spec-box">
+              <div class="spec-row">
+                <span class="spec-label">Date</span>
+                <span class="spec-val">Sunday, February 14, 2027</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Time</span>
+                <span class="spec-val">7:00 PM Onwards</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Venue</span>
+                <span class="spec-val">The Bliss Aubrey - East Hall</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a id="gcalReceptionLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">
+              <span>Add to Google Calendar</span>
+            </a>
+            <button type="button" class="btn-secondary-apple" onclick="downloadSingleICS('reception')">
+              <span>Download .ICS</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Event 2: Sumuhurtham -->
+        <article class="bento-card">
+          <div>
+            <span class="soft-badge soft-badge-sage">Sacred Ceremony</span>
+            <h3 class="event-title">Sumuhurtham</h3>
+
+            <div class="event-spec-box">
+              <div class="spec-row">
+                <span class="spec-label">Date</span>
+                <span class="spec-val">Monday, February 15, 2027</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Time</span>
+                <span class="spec-val" style="color:var(--rose-deep); font-size:1.08rem;">3:59 AM</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Venue</span>
+                <span class="spec-val">The Bliss Aubrey - East Hall</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a id="gcalMuhurthamLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">
+              <span>Add to Google Calendar</span>
+            </a>
+            <button type="button" class="btn-secondary-apple" onclick="downloadSingleICS('muhurtham')">
+              <span>Download .ICS</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. VENUE SECTION ==================== -->
+  <section id="venue" class="section-air" style="padding-top:24px;">
+    <div class="container">
+      <div class="bento-card venue-bento">
+        <svg class="card-corner-rose" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <circle cx="76" cy="24" r="18" fill="#F4D7DC"/>
+          <circle cx="76" cy="24" r="11" fill="#E5AFB8"/>
+          <ellipse cx="52" cy="34" rx="12" ry="5" transform="rotate(-24 52 34)" fill="#DCE4DC"/>
+        </svg>
+        <div>
+          <span class="soft-badge soft-badge-sage">Venue</span>
+          <h2 id="venueDisplayTitle" class="section-title" style="margin-top:4px;">The Bliss Aubrey - East Hall</h2>
+          <p id="venueDisplaySubtitle" style="font-size:1rem; color:var(--ink-secondary); margin-top:4px;">
+            Aubrey, Texas
+          </p>
+
+          <div class="btn-row" style="margin-top:24px;">
+            <a id="googleMapsBtn" href="https://www.google.com/maps/search/?api=1&query=The+Bliss+at+Aubrey+Aubrey+TX" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">
+              <span>Open in Google Maps</span>
+            </a>
+            <button type="button" class="btn-secondary-apple" onclick="downloadCombinedICS()">
+              <span>Download All Events (.ICS)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SIMPLE RSVP FORM (FORMSPREE) ==================== -->
+  <section id="rsvp" class="section-air" style="padding-top:24px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:28px;">
+        <p class="section-eyebrow">Kindly Respond</p>
+        <h2 class="section-title">RSVP</h2>
+      </div>
+
+      <div class="rsvp-bento">
+        <form id="rsvpForm" action="https://formspree.io/f/mdezelog" method="POST" onsubmit="handleRsvpSubmit(event)">
+          <input type="hidden" name="_subject" value="Wedding RSVP — Pujitha & Krishna Prasad (Feb 14–15, 2027)" />
+          <input type="hidden" id="formspreeAttendanceField" name="attendance" value="Joyfully Accepts" />
+          <input type="hidden" id="formspreeEventsField" name="eventsAttending" value="Reception & Dinner (Feb 14, 7:00 PM), Sumuhurtham (Feb 15, 3:59 AM)" />
+          <input type="text" name="_gotcha" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <!-- Attendance Toggle -->
+          <div class="form-field">
+            <label>Will You Be Joining Us? *</label>
+            <div class="segmented-grid">
+              <label class="segment-option selected" id="pillAccept">
+                <input type="radio" name="rsvpStatus" value="Joyfully Accepts" checked onchange="onAttendanceChange()" />
+                <span class="segment-title">Joyfully Accepts</span>
+                <span class="segment-sub">With love &amp; blessings</span>
+              </label>
+              <label class="segment-option" id="pillDecline">
+                <input type="radio" name="rsvpStatus" value="Regretfully Declines" onchange="onAttendanceChange()" />
+                <span class="segment-title">Regretfully Declines</span>
+                <span class="segment-sub">Sending warm wishes</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="rsvp-grid-2">
+            <div class="form-field">
+              <label for="rsvpFullName">Full Name(s) *</label>
+              <input type="text" id="rsvpFullName" name="guestName" required placeholder="Your full name(s)" />
+            </div>
+            <div class="form-field">
+              <label for="rsvpPhone">Phone / WhatsApp</label>
+              <input type="tel" id="rsvpPhone" name="phone" placeholder="+1 (000) 000-0000" />
+            </div>
+          </div>
+
+          <div class="rsvp-grid-2">
+            <div class="form-field">
+              <label for="rsvpEmail">Email Address</label>
+              <input type="email" id="rsvpEmail" name="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="rsvpSide">Family Side</label>
+              <select id="rsvpSide" name="familySide">
+                <option value="Challagulla Family">Challagulla Family</option>
+                <option value="Boppana Family">Boppana Family</option>
+                <option value="Friends">Friends</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Conditional Attending Details -->
+          <div id="attendingOnlyFields">
+            <div class="form-field">
+              <label>Events Attending</label>
+              <div class="events-check-grid">
+                <label class="event-check-tile">
+                  <input type="checkbox" id="chkReception" checked onchange="syncEventsHiddenField()" />
+                  <div>
+                    <div style="font-size:0.88rem; font-weight:600; color:var(--ink-primary);">
+                      Reception &amp; Dinner
+                    </div>
+                    <div style="font-size:0.8rem; color:var(--ink-secondary); margin-top:2px;">
+                      Feb 14, 2027 • 7:00 PM
+                    </div>
+                  </div>
+                </label>
+                <label class="event-check-tile">
+                  <input type="checkbox" id="chkMuhurtham" checked onchange="syncEventsHiddenField()" />
+                  <div>
+                    <div style="font-size:0.88rem; font-weight:600; color:var(--ink-primary);">
+                      Sumuhurtham
+                    </div>
+                    <div style="font-size:0.8rem; color:var(--ink-secondary); margin-top:2px;">
+                      Feb 15, 2027 • 3:59 AM
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="rsvp-grid-2">
+              <div class="form-field">
+                <label for="rsvpGuests">Number of Guests</label>
+                <select id="rsvpGuests" name="guestCount">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="7">7 Guests</option>
+                  <option value="8">8 Guests</option>
+                  <option value="9">9 Guests</option>
+                  <option value="10">10 Guests</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="rsvpMessage">Blessings &amp; Wishes</label>
+            <textarea id="rsvpMessage" name="blessings" rows="3" placeholder="Write your wishes for Pujitha &amp; Krishna Prasad..."></textarea>
+          </div>
+
+          <div class="btn-row" style="margin-top:22px;">
+            <button type="submit" id="rsvpSubmitBtn" class="btn-primary-apple">
+              <span>Send RSVP</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmed RSVP Summary View -->
+        <div id="rsvpConfirmationBox" class="rsvp-confirmation-box">
+          <div id="netlifySyncBadge" style="display:inline-block; padding:5px 14px; border-radius:999px; background-color:var(--sage-tint); border:1px solid rgba(126,147,126,0.28); font-size:0.76rem; font-weight:600; color:#4C614D;">
+            ✓ RSVP Received
+          </div>
+          <h3 id="confHeading" class="font-serif" style="font-size:1.68rem; font-weight:600; color:var(--ink-primary); margin-top:12px;">
+            Thank You!
+          </h3>
+          <p id="confSubtext" style="font-size:0.95rem; color:var(--ink-secondary); margin-top:4px;">
+            Your response has been sent to Pujitha &amp; Krishna Prasad.
+          </p>
+
+          <div id="rsvpSummaryCard" class="rsvp-summary-card"></div>
+
+          <div class="btn-row" style="margin-top:20px;">
+            <a id="whatsappShareBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary-apple">
+              <span>Share via WhatsApp</span>
+            </a>
+            <button type="button" class="btn-secondary-apple" onclick="editCurrentRsvp()">
+              <span>Edit Response</span>
+            </button>
+            <button type="button" class="btn-secondary-apple" onclick="startNewRsvp()">
+              <span>+ Submit Another RSVP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. GIFT CARDS SECTION (NO DESCRIPTION) ==================== -->
+  <section id="gifts" class="section-air" style="padding-top:24px; padding-bottom:84px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <h2 class="section-title">Gift Cards</h2>
+      </div>
+
+      <!-- Recipient Email Pill & One-Tap Copy -->
+      <div style="max-width:500px; margin:0 auto 24px; background-color:var(--bg-card); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--hairline); border-radius:22px; padding:14px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; box-shadow:var(--shadow-soft);">
+        <div style="text-align:center;">
+          <span style="display:block; font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-tertiary);">
+            Recipient Email
+          </span>
+          <strong id="giftRecipientEmailDisplay" style="font-size:0.98rem; font-weight:600; color:var(--ink-primary); word-break:break-all;">
+            krishnaprasadb63@gmail.com
+          </strong>
+        </div>
+        <button type="button" id="copyGiftEmailBtn" class="btn-primary-apple" style="padding:8px 16px; font-size:0.8rem;" onclick="copyGiftRecipientEmail()">
+          <span>Copy Email</span>
+        </button>
+      </div>
+
+      <div class="gift-grid-single">
+        <article class="gift-bento-card">
+          <div class="gift-icon-circle" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"/>
+              <path d="M6 13c3.5 2.5 8.5 2.5 12 0"/>
+              <path d="M16.5 11.5l2 1.2-1.2 2"/>
+            </svg>
+          </div>
+          <h3 class="gift-card-heading">Amazon Gift Card</h3>
+          <a id="giftLinkAmazon" href="https://www.amazon.com/gift-cards" target="_blank" rel="noopener noreferrer" class="btn-primary-apple" style="width:100%; padding:11px 16px; font-size:0.85rem;">
+            <span>Select Gift Card</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. MINIMAL FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-couple">Pujitha &amp; Krishna Prasad</p>
+      <p style="font-size:0.92rem; color:var(--ink-secondary);">
+        The Boppana &amp; Challagulla Families
+      </p>
+
+      <div class="footer-controls">
+        <button type="button" class="footer-pill-btn" onclick="replayIntroWithPetals()">
+          Replay Intro
+        </button>
+        <button type="button" class="footer-pill-btn" onclick="showerRosePetals(28)">
+          Shower Rose Petals
+        </button>
+        <button type="button" class="footer-pill-btn" onclick="downloadCombinedICS()">
+          Save All Events (.ICS)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Feedback Pill -->
+  <div id="toastMsg">Notification</div>
+
+  <!-- ==================== PURE VANILLA JAVASCRIPT ==================== -->
+  <script>
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdezelog';
+
+    const weddingConfig = {
+      venueDisplayName: "The Bliss Aubrey - East Hall",
+      mapsVenueName: "The Bliss at Aubrey",
+      venueAddress: "Aubrey, TX",
+      // Monday, Feb 15, 2027 at 3:59 AM CST (UTC-06:00)
+      muhurthamTargetUTC: Date.UTC(2027, 1, 15, 9, 59, 0)
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    // ==================== FALLING ROSE PETALS ANIMATION ====================
+    const PETAL_PALETTES = [
+      { start: "#F8D7DC", end: "#E59AA6" },
+      { start: "#F4C2CB", end: "#D57A88" },
+      { start: "#FADEE2", end: "#EBAAB5" },
+      { start: "#EEB7C2", end: "#C96A79" }
+    ];
+
+    function createRosePetalNode(delaySec) {
+      const container = document.getElementById("rosePetalsLayer");
+      if (!container) return;
+
+      const palette = PETAL_PALETTES[Math.floor(Math.random() * PETAL_PALETTES.length)];
+      const size = Math.round(14 + Math.random() * 14); // 14px to 28px
+      const leftPct = (Math.random() * 100).toFixed(2);
+      const durationSec = (6.5 + Math.random() * 4.5).toFixed(2);
+      const swayMid = Math.round((Math.random() - 0.5) * 140) + "px";
+      const swayEnd = Math.round((Math.random() - 0.5) * 180) + "px";
+      const opacity = (0.72 + Math.random() * 0.24).toFixed(2);
+      const gradId = "rp_" + Math.random().toString(36).slice(2, 8);
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "rose-petal";
+      wrapper.style.left = leftPct + "vw";
+      wrapper.style.width = size + "px";
+      wrapper.style.height = size + "px";
+      wrapper.style.animationDuration = durationSec + "s";
+      wrapper.style.animationDelay = delaySec.toFixed(2) + "s";
+      wrapper.style.setProperty("--sway-mid", swayMid);
+      wrapper.style.setProperty("--sway-end", swayEnd);
+      wrapper.style.setProperty("--petal-opacity", opacity);
+
+      wrapper.innerHTML = `
+        <svg viewBox="0 0 36 36" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gradId}" x1="4" y1="2" x2="30" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="${palette.start}"/>
+              <stop offset="100%" stop-color="${palette.end}"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 3 C27 7, 33 17, 29 26 C26 32, 20 34, 18 31 C16 34, 10 32, 7 26 C3 17, 9 7, 18 3 Z" fill="url(#${gradId})"/>
+        </svg>
+      `;
+
+      container.appendChild(wrapper);
+
+      const totalLifeMs = (parseFloat(durationSec) + delaySec + 0.4) * 1000;
+      setTimeout(() => {
+        if (wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+      }, totalLifeMs);
+    }
+
+    function showerRosePetals(count = 36) {
+      for (let i = 0; i < count; i++) {
+        const stagger = i * 0.11 + Math.random() * 0.18;
+        createRosePetalNode(stagger);
+      }
+    }
+
+    // ==================== FROSTED CURTAIN OPEN & REPLAY ====================
+    let hasTriggeredOpenPetals = false;
+
+    function unlockGateBody() {
+      const body = document.getElementById("mainBody");
+      if (body) {
+        body.classList.remove("gate-locked");
+        body.style.overflowY = "auto";
+        body.style.height = "auto";
+      }
+    }
+
+    function handleOpenInvitation() {
+      unlockGateBody();
+      if (!hasTriggeredOpenPetals) {
+        hasTriggeredOpenPetals = true;
+        showerRosePetals(42);
+      }
+    }
+
+    function syncGateState() {
+      const toggle = document.getElementById("gateToggle");
+      if (toggle && toggle.checked) {
+        handleOpenInvitation();
+      }
+    }
+
+    function replayIntroWithPetals() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      hasTriggeredOpenPetals = false;
+      const toggle = document.getElementById("gateToggle");
+      const body = document.getElementById("mainBody");
+      if (toggle) {
+        toggle.checked = false;
+      }
+      if (body) {
+        body.classList.add("gate-locked");
+        body.style.overflowY = "";
+        body.style.height = "";
+      }
+    }
+
+    // ==================== LIVE COUNTDOWN TO FEB 15, 2027 3:59 AM CST ====================
+    function tickCountdown() {
+      const now = Date.now();
+      const diff = weddingConfig.muhurthamTargetUTC - now;
+
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-mins");
+      const secsEl = document.getElementById("cd-secs");
+      if (!daysEl) return;
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minsEl.textContent = "00";
+        secsEl.textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minsEl.textContent = String(mins).padStart(2, "0");
+      secsEl.textContent = String(secs).padStart(2, "0");
+    }
+
+    // ==================== CALENDAR & ICS GENERATION ====================
+    function getCalendarEvents() {
+      const mapLocation = `${weddingConfig.mapsVenueName}, ${weddingConfig.venueAddress}`;
+      const hallLocationNote = `${weddingConfig.venueDisplayName}, ${weddingConfig.venueAddress}`;
+      const commonDesc =
+        `Venue: ${hallLocationNote}. With the blessings of Bulli Subbanna Challagulla & Jyothi Challagulla and Naga Venkata Rama Koteswara Rao Boppana & Suneela Boppana, we invite you to the wedding of Pujitha Challagulla & Krishna Prasad Boppana.`;
+
+      return {
+        reception: {
+          uid: "pujitha-krishnaprasad-reception-2027@wedding",
+          summary: "Reception & Dinner — Pujitha & Krishna Prasad (The Bliss Aubrey - East Hall)",
+          dtStart: "20270215T010000Z",
+          dtEnd: "20270215T055900Z",
+          location: mapLocation,
+          description: `Reception & Dinner (7:00 PM CST onwards). ${commonDesc}`
+        },
+        muhurtham: {
+          uid: "pujitha-krishnaprasad-muhurtham-2027@wedding",
+          summary: "Sumuhurtham — Pujitha & Krishna Prasad (The Bliss Aubrey - East Hall)",
+          dtStart: "20270215T095900Z",
+          dtEnd: "20270215T120000Z",
+          location: mapLocation,
+          description: `Auspicious Sumuhurtham at 3:59 AM CST. ${commonDesc}`
+        }
+      };
+    }
+
+    function updateGoogleCalendarLinks() {
+      const events = getCalendarEvents();
+
+      const recParams = new URLSearchParams({
+        action: "TEMPLATE",
+        text: events.reception.summary,
+        dates: `${events.reception.dtStart}/${events.reception.dtEnd}`,
+        details: events.reception.description,
+        location: events.reception.location
+      });
+
+      const muhParams = new URLSearchParams({
+        action: "TEMPLATE",
+        text: events.muhurtham.summary,
+        dates: `${events.muhurtham.dtStart}/${events.muhurtham.dtEnd}`,
+        details: events.muhurtham.description,
+        location: events.muhurtham.location
+      });
+
+      const recLink = document.getElementById("gcalReceptionLink");
+      const muhLink = document.getElementById("gcalMuhurthamLink");
+      if (recLink) recLink.href = `https://calendar.google.com/calendar/render?${recParams.toString()}`;
+      if (muhLink) muhLink.href = `https://calendar.google.com/calendar/render?${muhParams.toString()}`;
+    }
+
+    function escapeICS(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
+    }
+
+    function buildVEventBlock(ev) {
+      return [
+        "BEGIN:VEVENT",
+        `UID:${ev.uid}`,
+        `DTSTAMP:20261213T000000Z`,
+        `DTSTART:${ev.dtStart}`,
+        `DTEND:${ev.dtEnd}`,
+        `SUMMARY:${escapeICS(ev.summary)}`,
+        `LOCATION:${escapeICS(ev.location)}`,
+        `DESCRIPTION:${escapeICS(ev.description)}`,
+        "STATUS:CONFIRMED",
+        "END:VEVENT"
+      ].join("\r\n");
+    }
+
+    function triggerICSFile(icsText, fileName) {
+      const blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSingleICS(key) {
+      const events = getCalendarEvents();
+      const ev = events[key];
+      if (!ev) return;
+
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Pujitha & Krishna Prasad Wedding//EN",
+        "CALSCALE:GREGORIAN",
+        buildVEventBlock(ev),
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      triggerICSFile(ics, `Pujitha-KrishnaPrasad-${key}.ics`);
+      showToast("Calendar invite (.ics) downloaded");
+    }
+
+    function downloadCombinedICS() {
+      const events = getCalendarEvents();
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Pujitha & Krishna Prasad Wedding//EN",
+        "CALSCALE:GREGORIAN",
+        buildVEventBlock(events.reception),
+        buildVEventBlock(events.muhurtham),
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      triggerICSFile(ics, "Pujitha-KrishnaPrasad-Wedding-Events.ics");
+      showToast("Both Reception & Sumuhurtham (.ics) downloaded");
+    }
+
+    // ==================== GIFT EMAIL COPY & FORMSPREE RSVP ====================
+    let lastSubmittedRsvp = null;
+
+    function copyGiftRecipientEmail() {
+      const emailText = (document.getElementById("giftRecipientEmailDisplay")?.textContent || "krishnaprasadb63@gmail.com").trim();
+      const btn = document.getElementById("copyGiftEmailBtn");
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = emailText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+
+        if (btn) {
+          btn.innerHTML = "<span>✓ Copied</span>";
+          setTimeout(() => {
+            btn.innerHTML = "<span>Copy Email</span>";
+          }, 2500);
+        }
+        showToast("Recipient email copied");
+      } catch (err) {
+        showToast("Unable to copy email");
+      }
+    }
+
+    function onAttendanceChange() {
+      const selected = document.querySelector('input[name="rsvpStatus"]:checked');
+      const statusVal = selected ? selected.value : "Joyfully Accepts";
+      const pillAccept = document.getElementById("pillAccept");
+      const pillDecline = document.getElementById("pillDecline");
+      const attendingBox = document.getElementById("attendingOnlyFields");
+      const formspreeAtt = document.getElementById("formspreeAttendanceField");
+
+      if (formspreeAtt) formspreeAtt.value = statusVal;
+
+      if (statusVal === "Joyfully Accepts") {
+        pillAccept.classList.add("selected");
+        pillDecline.classList.remove("selected");
+        attendingBox.style.display = "block";
+        syncEventsHiddenField();
+      } else {
+        pillDecline.classList.add("selected");
+        pillAccept.classList.remove("selected");
+        attendingBox.style.display = "none";
+        const formspreeEv = document.getElementById("formspreeEventsField");
+        if (formspreeEv) formspreeEv.value = "None (Regretfully Declines)";
+      }
+    }
+
+    function syncEventsHiddenField() {
+      const events = [];
+      if (document.getElementById("chkReception")?.checked) {
+        events.push("Reception & Dinner (Feb 14, 7:00 PM)");
+      }
+      if (document.getElementById("chkMuhurtham")?.checked) {
+        events.push("Sumuhurtham (Feb 15, 3:59 AM)");
+      }
+      const formspreeEv = document.getElementById("formspreeEventsField");
+      if (formspreeEv) {
+        formspreeEv.value = events.length ? events.join(", ") : "None selected";
+      }
+      return events;
+    }
+
+    async function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const formEl = document.getElementById("rsvpForm");
+      const submitBtn = document.getElementById("rsvpSubmitBtn");
+
+      const statusEl = document.querySelector('input[name="rsvpStatus"]:checked');
+      const status = statusEl ? statusEl.value : "Joyfully Accepts";
+      const fullName = document.getElementById("rsvpFullName").value.trim();
+      if (!fullName) {
+        showToast("Please enter your full name(s)");
+        return;
+      }
+
+      onAttendanceChange();
+      const events = status === "Joyfully Accepts" ? syncEventsHiddenField() : [];
+      const guestsVal = status === "Joyfully Accepts" ? document.getElementById("rsvpGuests").value : "0";
+      if (status !== "Joyfully Accepts") {
+        document.getElementById("rsvpGuests").value = "1";
+      }
+
+      const payload = {
+        _subject: `Wedding RSVP: ${fullName} (${status})`,
+        timestamp: new Date().toISOString(),
+        attendance: status,
+        guestName: fullName,
+        phone: document.getElementById("rsvpPhone").value.trim(),
+        email: document.getElementById("rsvpEmail").value.trim(),
+        familySide: document.getElementById("rsvpSide").value,
+        eventsAttending: status === "Joyfully Accepts" ? (events.join(", ") || "None selected") : "None (Regretfully Declines)",
+        guestCount: guestsVal,
+        blessings: document.getElementById("rsvpMessage").value.trim()
+      };
+
+      const viewModel = {
+        status,
+        fullName,
+        phone: payload.phone,
+        email: payload.email,
+        side: payload.familySide,
+        events,
+        guests: guestsVal,
+        message: payload.blessings
+      };
+
+      const activeEndpoint = (FORMSPREE_ENDPOINT || formEl?.getAttribute("action") || "").trim();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = "<span>Sending RSVP...</span>";
+      }
+
+      let delivered = false;
+      if (activeEndpoint) {
+        try {
+          const response = await fetch(activeEndpoint, {
+            method: "POST",
+            headers: {
+              "Accept": "application/json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          delivered = response.ok;
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            const errMsg = (errData.errors && errData.errors[0] && errData.errors[0].message) || "Could not send RSVP right now. Please try again.";
+            showToast(errMsg);
+          }
+        } catch (err) {
+          delivered = false;
+          showToast("Network error while sending RSVP. Please try again.");
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = "<span>Send RSVP</span>";
+      }
+
+      if (!delivered) {
+        return;
+      }
+
+      lastSubmittedRsvp = viewModel;
+      renderRsvpConfirmation(viewModel);
+      showerRosePetals(24);
+      showToast("Thank you! Your RSVP has been sent");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatRsvpPlainText(data) {
+      const lines = [
+        "Wedding RSVP — Pujitha & Krishna Prasad (Feb 14–15, 2027)",
+        `Name(s): ${data.fullName}`,
+        `Response: ${data.status}`,
+        `Family Side: ${data.side}`
+      ];
+      if (data.status === "Joyfully Accepts") {
+        lines.push(`Events: ${data.events.length ? data.events.join(", ") : "None selected"}`);
+        lines.push(`Guests: ${data.guests}`);
+      }
+      if (data.phone) lines.push(`Phone: ${data.phone}`);
+      if (data.message) lines.push(`Blessings: ${data.message}`);
+      return lines.join("\n");
+    }
+
+    function renderRsvpConfirmation(data) {
+      const formEl = document.getElementById("rsvpForm");
+      const confBox = document.getElementById("rsvpConfirmationBox");
+      const summaryCard = document.getElementById("rsvpSummaryCard");
+      const heading = document.getElementById("confHeading");
+      const subtext = document.getElementById("confSubtext");
+      const waBtn = document.getElementById("whatsappShareBtn");
+
+      if (!formEl || !confBox || !summaryCard) return;
+
+      formEl.style.display = "none";
+      confBox.classList.add("active");
+
+      if (data.status === "Joyfully Accepts") {
+        heading.textContent = `We Look Forward to Seeing You, ${data.fullName}!`;
+        subtext.textContent = "Your RSVP at The Bliss Aubrey - East Hall has been received.";
+      } else {
+        heading.textContent = `Thank You, ${data.fullName}!`;
+        subtext.textContent = "We appreciate your warm wishes and blessings.";
+      }
+
+      let rowsHtml = `
+        <div class="rsvp-summary-row">
+          <span class="rsvp-summary-key">Guest Name(s)</span>
+          <strong>${escapeHtml(data.fullName)}</strong>
+        </div>
+        <div class="rsvp-summary-row">
+          <span class="rsvp-summary-key">Attendance</span>
+          <strong style="color:var(--rose-deep);">${escapeHtml(data.status)}</strong>
+        </div>
+        <div class="rsvp-summary-row">
+          <span class="rsvp-summary-key">Family Side</span>
+          <span>${escapeHtml(data.side)}</span>
+        </div>
+      `;
+
+      if (data.status === "Joyfully Accepts") {
+        rowsHtml += `
+          <div class="rsvp-summary-row">
+            <span class="rsvp-summary-key">Events</span>
+            <span>${escapeHtml(data.events.length ? data.events.join(" & ") : "Not specified")}</span>
+          </div>
+          <div class="rsvp-summary-row">
+            <span class="rsvp-summary-key">Guests</span>
+            <span>${escapeHtml(data.guests)}</span>
+          </div>
+        `;
+      }
+
+      if (data.message) {
+        rowsHtml += `
+          <div class="rsvp-summary-row">
+            <span class="rsvp-summary-key">Blessings</span>
+            <span style="font-style:italic;">“${escapeHtml(data.message)}”</span>
+          </div>
+        `;
+      }
+
+      summaryCard.innerHTML = rowsHtml;
+
+      const shareText = encodeURIComponent(formatRsvpPlainText(data));
+      if (waBtn) {
+        waBtn.href = `https://wa.me/?text=${shareText}`;
+      }
+    }
+
+    function editCurrentRsvp() {
+      const formEl = document.getElementById("rsvpForm");
+      const confBox = document.getElementById("rsvpConfirmationBox");
+      if (!formEl) return;
+
+      if (lastSubmittedRsvp) {
+        const statusRadio = formEl.querySelector(`input[name="rsvpStatus"][value="${lastSubmittedRsvp.status}"]`);
+        if (statusRadio) statusRadio.checked = true;
+        document.getElementById("rsvpFullName").value = lastSubmittedRsvp.fullName || "";
+        document.getElementById("rsvpPhone").value = lastSubmittedRsvp.phone || "";
+        document.getElementById("rsvpEmail").value = lastSubmittedRsvp.email || "";
+        document.getElementById("rsvpSide").value = lastSubmittedRsvp.side || "Challagulla Family";
+        document.getElementById("rsvpGuests").value = lastSubmittedRsvp.guests && lastSubmittedRsvp.guests !== "0" ? lastSubmittedRsvp.guests : "2";
+        document.getElementById("rsvpMessage").value = lastSubmittedRsvp.message || "";
+
+        const chkRec = document.getElementById("chkReception");
+        const chkMuh = document.getElementById("chkMuhurtham");
+        if (chkRec) chkRec.checked = lastSubmittedRsvp.events.some((ev) => ev.includes("Reception"));
+        if (chkMuh) chkMuh.checked = lastSubmittedRsvp.events.some((ev) => ev.includes("Sumuhurtham"));
+        onAttendanceChange();
+      }
+
+      if (confBox) confBox.classList.remove("active");
+      formEl.style.display = "block";
+    }
+
+    function startNewRsvp() {
+      const formEl = document.getElementById("rsvpForm");
+      const confBox = document.getElementById("rsvpConfirmationBox");
+      if (formEl) {
+        formEl.setAttribute("action", FORMSPREE_ENDPOINT);
+        formEl.reset();
+        const acceptRadio = formEl.querySelector('input[name="rsvpStatus"][value="Joyfully Accepts"]');
+        if (acceptRadio) acceptRadio.checked = true;
+        const guestsSelect = document.getElementById("rsvpGuests");
+        if (guestsSelect) guestsSelect.value = "2";
+        const chkRec = document.getElementById("chkReception");
+        const chkMuh = document.getElementById("chkMuhurtham");
+        if (chkRec) chkRec.checked = true;
+        if (chkMuh) chkMuh.checked = true;
+        onAttendanceChange();
+        formEl.style.display = "block";
+      }
+      if (confBox) confBox.classList.remove("active");
+    }
+
+    // Initialize on load
+    tickCountdown();
+    setInterval(tickCountdown, 1000);
+    updateGoogleCalendarLinks();
+    startNewRsvp();
+  </script>
+</body>
+</html>
